@@ -22,7 +22,7 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _isObscure = true; // 控制密码是否隐藏
   static final String _title="手机号码";
   bool _isSendingVerification = false; // 验证码是否开始获取
-  
+
   String phoneCode="";
   bool _isVerifyCode=false;
   @override
@@ -85,7 +85,6 @@ class _RegisterPageState extends State<RegisterPage> {
             },
             onChanged: (String? newValue){
               setState(() {
-                // debugPrint("phone$newValue");
                 _phone=newValue!;
               });
             },
@@ -137,12 +136,12 @@ class _RegisterPageState extends State<RegisterPage> {
           child: Text(
           "User Register",
       ),
-      
+
   );
   }
   // Build title widget
   Widget buildTitle() {
-    return 
+    return
     Row(
       children: [
         IconButton(
@@ -176,12 +175,11 @@ Widget buildPasswordTextField(BuildContext context) {
     obscureText: _isObscure,
     onChanged: (value) => {
       setState(() => {
-        debugPrint("phoneCode$phoneCode"),
         phoneCode=value
       },)
     },
     decoration: InputDecoration(
-    
+
       hintText: '请输入验证码',
       suffixIcon: _isSendingVerification
           ? CircularProgressIndicator() // 显示 loading 动画
@@ -192,9 +190,8 @@ Widget buildPasswordTextField(BuildContext context) {
                 });
                 try {
                   // 获取验证码
-                  await AuthApi.SendPhoneVerification(_phone).then((res) => 
+                  await AuthApi.SendPhoneVerification(_phone).then((res) =>
                     setState((){
-                    debugPrint("result$res");
                     var code=res.data['code'];
                     var msg=res.data['msg'];
                       if(code==200){
@@ -217,7 +214,6 @@ Widget buildPasswordTextField(BuildContext context) {
                         type:ToastMessageType.error,
                       );
                   // 处理任何错误
-                  print(e);
                 }
                 setState(() {
                   _isSendingVerification = false; // 请求结束后，设置为 false
@@ -253,7 +249,7 @@ Widget buildPasswordTextField(BuildContext context) {
           },
         ),
           ],
-          
+
         )
       );
   }
@@ -269,15 +265,14 @@ Widget buildPasswordTextField(BuildContext context) {
           if (_formKey.currentState?.validate() ?? false) {
             _formKey.currentState?.save();
             AuthApi.VerifyCode(_phone, phoneCode).then((res) {
-              debugPrint('result$res');
               if (res.data['code'] == 200) {
                 CustomToast.showToast(
                   type: ToastMessageType.success,
                   message: res.data['msg'],
                 );
-                // 进入主界面
+                // 验证后返回登录页
                 if(_isSelectedAg)
-                Get.offAndToNamed(AppRoutes.HomePages);
+                Get.offAllNamed(AppRoutes.LoginPages);
                 else
                 CustomToast.showToast(type:ToastMessageType.warning,
                 message:"请同意协议"
@@ -323,7 +318,7 @@ Widget buildPasswordTextField(BuildContext context) {
                       child: Text(
                         '密码登录',
                         style: TextStyle(
-                          
+
                           color: Colors.black, // Use your app's theme color.
                         ),
                       ),
@@ -362,7 +357,7 @@ Widget buildPasswordTextField(BuildContext context) {
                       }
                       return Color.fromRGBO(255, 255, 255,1); // Transparent background when the checkbox is not selected
                     }),
-                    
+
                   ),
                   Expanded(
                     child: Text('我已阅读并同意XXX用户协议和隐私政策'),

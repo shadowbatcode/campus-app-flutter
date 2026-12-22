@@ -2,21 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mental_app/components/home/Bottom.dart';
 
-class IconFontIcons {
-  static const IconData home = IconData(0xe6ca, fontFamily: 'IconFontIcons');
-  static const IconData commun = IconData(0xe630, fontFamily: 'IconFontIcons');
-  static const IconData thumb = IconData(0xe668, fontFamily: 'IconFontIcons');
-  static const IconData add = IconData(0xeb89, fontFamily: 'IconFontIcons');
-  static const IconData forward = IconData(0xe63d, fontFamily: 'IconFontIcons');
-  static const IconData fork = IconData(0xe609, fontFamily: 'IconFontIcons');
-  static const IconData search = IconData(0xe6d2, fontFamily: 'IconFontIcons');
-  static const IconData return_ = IconData(0xe601, fontFamily: 'IconFontIcons');
-  static const IconData sign = IconData(0xe70f, fontFamily: 'IconFontIcons');
-  static const IconData addfre = IconData(0xe6ce, fontFamily: 'IconFontIcons');
-  static const IconData person = IconData(0xe685, fontFamily: 'IconFontIcons');
-  static const IconData func = IconData(0xeb62, fontFamily: 'IconFontIcons');
-  static const IconData launc = IconData(0xe600, fontFamily: 'IconFontIcons');
-}
 
 String Img_get(String name) {
   return 'assets/images/$name';
@@ -71,7 +56,7 @@ class topWidget extends StatelessWidget {
       Text(
         "心理指数:  ",
         style: TextStyle(
-            color: Color(0xff4F6FDC), fontSize: 10, fontFamily: "FontNor"),
+            color: Color(0xff4F6FDC), fontSize: 10, ),
       ),
       Text(
         "❤️❤️❤️❤️❤️",
@@ -91,7 +76,7 @@ class topWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final boxInfor =
-        person(ava_name: "avater.png", name: "一只小海豚", text1: "2022级计算机科学与技术三班");
+        person(ava_name: "dolphin.png", name: "一只小海豚", text1: "示例班级");
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -128,7 +113,7 @@ class function1 extends StatelessWidget {
                 style: TextStyle(
                     color: Color(0xff3D3D3D),
                     fontSize: 40,
-                    fontFamily: "Fontfine"),
+                    ),
               ))));
   final t2 = SizedBox(
       height: 100,
@@ -149,7 +134,7 @@ class function1 extends StatelessWidget {
                 style: TextStyle(
                     color: Color(0xff3D3D3D),
                     fontSize: 40,
-                    fontFamily: "Fontfine"),
+                    ),
               ))));
   final t3 = SizedBox(
       height: 136,
@@ -170,7 +155,7 @@ class function1 extends StatelessWidget {
                 style: TextStyle(
                     color: Color(0xff3D3D3D),
                     fontSize: 40,
-                    fontFamily: "Fontfine"),
+                    ),
               ))));
   final t4 = SizedBox(
       height: 50,
@@ -191,7 +176,7 @@ class function1 extends StatelessWidget {
                 style: TextStyle(
                     color: Color(0xff3D3D3D),
                     fontSize: 30,
-                    fontFamily: "Fontfine"),
+                    ),
               ))));
   final t5 = SizedBox(
       height: 50,
@@ -213,7 +198,7 @@ class function1 extends StatelessWidget {
                 style: TextStyle(
                     color: Color(0xff3D3D3D),
                     fontSize: 30,
-                    fontFamily: "Fontfine"),
+                    ),
               ))));
   final t6 = SizedBox(
       height: 66,
@@ -234,7 +219,7 @@ class function1 extends StatelessWidget {
                 style: TextStyle(
                     color: Color(0xff3D3D3D),
                     fontSize: 40,
-                    fontFamily: "Fontfine"),
+                    ),
               ))));
   function1({super.key});
   @override
@@ -298,7 +283,7 @@ class function2 extends StatelessWidget {
           child: const Text(
             "AI伴侣",
             style: TextStyle(
-                color: Color(0xff3D3D3D), fontSize: 20, fontFamily: "Fontfine"),
+                color: Color(0xff3D3D3D), fontSize: 20, ),
           )));
   final f2 = SizedBox(
       height: 60,
@@ -313,7 +298,7 @@ class function2 extends StatelessWidget {
           child: const Text(
             "人格测试",
             style: TextStyle(
-                color: Color(0xff3D3D3D), fontSize: 20, fontFamily: "Fontfine"),
+                color: Color(0xff3D3D3D), fontSize: 20, ),
           )));
   final f3 = SizedBox(
       height: 60,
@@ -328,7 +313,7 @@ class function2 extends StatelessWidget {
           child: const Text(
             "塔罗牌",
             style: TextStyle(
-                color: Color(0xff3D3D3D), fontSize: 20, fontFamily: "Fontfine"),
+                color: Color(0xff3D3D3D), fontSize: 20, ),
           )));
   function2({super.key});
   @override
@@ -365,7 +350,7 @@ class socialWidget extends StatelessWidget {
   final avater2 = Container(
     margin: const EdgeInsets.fromLTRB(10, 10, 0, 0),
     child: Image.asset(
-      Img_get("avater.png"),
+      Img_get("dolphin.png"),
       width: 50,
       height: 50,
     ),
@@ -439,7 +424,7 @@ class socialWidget extends StatelessWidget {
                 style: TextStyle(
                     color: Color(0xffFFFFFF),
                     fontSize: 12,
-                    fontFamily: "FontZKU"),
+                    ),
               ),
             )
           ]),

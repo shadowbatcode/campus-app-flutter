@@ -7,63 +7,24 @@ String Img_get(String name) {
   return 'assets/images/$name';
 }
 
-class IconFontIcons {
-  static const IconData home = IconData(0xe6ca, fontFamily: 'IconFontIcons');
-  static const IconData commun = IconData(0xe630, fontFamily: 'IconFontIcons');
-  static const IconData thumb = IconData(0xe668, fontFamily: 'IconFontIcons');
-  static const IconData add = IconData(0xeb89, fontFamily: 'IconFontIcons');
-  static const IconData forward = IconData(0xe63d, fontFamily: 'IconFontIcons');
-  static const IconData fork = IconData(0xe609, fontFamily: 'IconFontIcons');
-  static const IconData search = IconData(0xe6d2, fontFamily: 'IconFontIcons');
-  static const IconData return_ = IconData(0xe601, fontFamily: 'IconFontIcons');
-  static const IconData sign = IconData(0xe70f, fontFamily: 'IconFontIcons');
-  static const IconData addfre = IconData(0xe6ce, fontFamily: 'IconFontIcons');
-  static const IconData person = IconData(0xe685, fontFamily: 'IconFontIcons');
-  static const IconData func = IconData(0xeb62, fontFamily: 'IconFontIcons');
-  static const IconData launc = IconData(0xe600, fontFamily: 'IconFontIcons');
-  static const IconData mark = IconData(0xe679, fontFamily: 'IconFontIcons');
-}
 
-class contentWidget extends StatelessWidget {
-  var title;
-  var image_name;
+class PostContent extends StatelessWidget {
+  const PostContent({super.key, required this.title});
 
-  String title_del(String title) {
-    if (title.contains('\n')) {
-      title = title.split("\n") as String;
-    } else {
-      title = title;
-    }
-    print(title);
-    return title;
-  }
+  final String title;
 
-  contentWidget(String s, String y,
-      {super.key, required this.title, required this.image_name});
   @override
   Widget build(BuildContext context) {
-    final photo = Container(
-      margin: const EdgeInsets.fromLTRB(10, 10, 0, 0),
-      child: Image.asset(
-        Img_get(image_name),
-        width: 150,
-        height: 150,
+    return Padding(
+      padding: const EdgeInsets.only(left: 20, top: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: 8),
+          const Icon(Icons.image_outlined, size: 96, color: Colors.blueGrey),
+        ],
       ),
-    );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(
-          width: 20,
-        ),
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(
-            title_del(title),
-            style: const TextStyle(fontSize: 8),
-          ),
-          photo,
-        ])
-      ],
     );
   }
 }
@@ -81,8 +42,7 @@ class forum_Widget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           topWidget(flag: this.flag),
-          contentWidget('  为什么天天早八???困...', 'photo1.png',
-              title: '  为什么天天早八???困...', image_name: 'photo1.png'),
+          const PostContent(title: '明天早八，有人一起去图书馆吗？'),
           const controlWidget()
         ],
       ),
@@ -108,7 +68,7 @@ class topWidget1 extends StatelessWidget {
   final avater = Container(
     margin: const EdgeInsets.fromLTRB(10, 10, 0, 0),
     child: Image.asset(
-      Img_get("avater.png"),
+      Img_get("dolphin.png"),
       width: 60,
       height: 60,
     ),
@@ -120,7 +80,7 @@ class topWidget1 extends StatelessWidget {
         "一支小海豚",
         style: TextStyle(color: Color(0xff3D3D3D), fontSize: 15),
       ),
-      Text("2020级计算机科学与技术三班",
+      Text("示例班级",
           style: TextStyle(color: Color(0xff858585), fontSize: 8)),
       Text("发布时间: 2023年12月13日14:18",
           style: TextStyle(color: Color(0xff858585), fontSize: 8))
@@ -204,20 +164,16 @@ class controlWidget extends StatelessWidget {
   const controlWidget({super.key});
   @override
   Widget build(BuildContext context) {
-    Row iconsym = const Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+    const iconsym = Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        IconButton(onPressed: null, icon: Icon(IconFontIcons.forward)),
+        IconButton(onPressed: null, icon: Icon(Icons.share_outlined)),
         Text("转发", style: TextStyle(color: Color(0xff3D3D3D), fontSize: 12)),
-        SizedBox(
-          width: 200,
-        ),
-        IconButton(onPressed: null, icon: Icon(IconFontIcons.thumb)),
+        SizedBox(width: 8),
+        IconButton(onPressed: null, icon: Icon(Icons.thumb_up_outlined)),
         Text("点赞", style: TextStyle(color: Color(0xff3D3D3D), fontSize: 12)),
-        SizedBox(
-          width: 30,
-        ),
-        IconButton(onPressed: null, icon: Icon(IconFontIcons.mark)),
+        SizedBox(width: 8),
+        IconButton(onPressed: null, icon: Icon(Icons.chat_bubble_outline)),
         Text("评论", style: TextStyle(color: Color(0xff3D3D3D), fontSize: 12)),
       ],
     );
@@ -227,7 +183,7 @@ class controlWidget extends StatelessWidget {
         const SizedBox(
           width: 20,
         ),
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(
               height: 10,
@@ -238,11 +194,11 @@ class controlWidget extends StatelessWidget {
                 padding: EdgeInsets.all(0),
               ),
             ),
-            Text('温州理工学院（滨海校区）学生公寓 >',
+            Text('校园广场 >',
                 style: TextStyle(color: Color(0xff8D8686), fontSize: 12)),
           ]),
           iconsym,
-        ])
+        ]))
       ],
     );
   }

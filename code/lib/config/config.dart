@@ -1,4 +1,7 @@
-class Configs{
-  static String host="111.180.201.170";
-  static String port="8080";
+class Configs {
+  // Only use test accounts with a local mock service.
+  static const baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://127.0.0.1:8080',
+  );
 }

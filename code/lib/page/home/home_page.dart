@@ -16,7 +16,6 @@ class _HomePageState extends State<HomePage>
   int currentIndex = 0;
 
   @override
-  @override
   void initState() {
     super.initState();
     // 将长度设置为与TabBar中的标签数量一致
@@ -45,7 +44,8 @@ class _HomePageState extends State<HomePage>
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          actions: <Widget>[
+          titleSpacing: 0,
+          title: FittedBox(fit: BoxFit.scaleDown, child: Row(children: <Widget>[
             TextButton(
                 onPressed: (){},
                 autofocus: true,
@@ -114,7 +114,7 @@ class _HomePageState extends State<HomePage>
               icon: Icon(Icons.search, color: Color(0xffD8D8D8), size: 35),
             ),
             SizedBox(width: 20)
-          ],
+          ])),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(56.0), // 设置首选高度
             child: TabBar(
@@ -135,7 +135,7 @@ class _HomePageState extends State<HomePage>
             ),
           ),
         ),
-        body: const forum_Widget(flag: true),
+        body: const SingleChildScrollView(child: forum_Widget(flag: true)),
         bottomNavigationBar: BottomBar(pages: 0));
   }
 }

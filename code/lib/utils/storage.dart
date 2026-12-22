@@ -7,21 +7,26 @@ class LocalStorage {
   // 提供一个公共的访问点
   static final LocalStorage instance = LocalStorage._privateConstructor();
 
+  late final SharedPreferences prefs;
+
+  Future<void> initialize() async {
+    prefs = await SharedPreferences.getInstance();
+  }
+
+  bool get hasToken => prefs.getString('token')?.isNotEmpty ?? false;
+
   // 保存Token
   Future<void> saveToken(String token) async {
-    final prefs = await SharedPreferences.getInstance();
     await prefs.setString('token', token);
   }
 
   // 获取Token
   Future<String?> getToken() async {
-    final prefs = await SharedPreferences.getInstance();
     return prefs.getString('token');
   }
 
   // 其他可能的功能，比如删除Token
   Future<void> removeToken() async {
-    final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');
   }
 }

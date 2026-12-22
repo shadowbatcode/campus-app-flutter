@@ -6,22 +6,6 @@ String Img_get(String name) {
   return 'assets/images/$name';
 }
 
-class IconFontIcons {
-  static const IconData home = IconData(0xe6ca, fontFamily: 'IconFontIcons');
-  static const IconData commun = IconData(0xe630, fontFamily: 'IconFontIcons');
-  static const IconData thumb = IconData(0xe668, fontFamily: 'IconFontIcons');
-  static const IconData add = IconData(0xeb89, fontFamily: 'IconFontIcons');
-  static const IconData forward = IconData(0xe63d, fontFamily: 'IconFontIcons');
-  static const IconData fork = IconData(0xe609, fontFamily: 'IconFontIcons');
-  static const IconData search = IconData(0xe6d2, fontFamily: 'IconFontIcons');
-  static const IconData return_ = IconData(0xe601, fontFamily: 'IconFontIcons');
-  static const IconData sign = IconData(0xe70f, fontFamily: 'IconFontIcons');
-  static const IconData addfre = IconData(0xe6ce, fontFamily: 'IconFontIcons');
-  static const IconData person = IconData(0xe685, fontFamily: 'IconFontIcons');
-  static const IconData func = IconData(0xeb62, fontFamily: 'IconFontIcons');
-  static const IconData launc = IconData(0xe600, fontFamily: 'IconFontIcons');
-  static const IconData mark = IconData(0xe679, fontFamily: 'IconFontIcons');
-}
 
 // ignore: camel_case_types
 class commu_Widget extends StatelessWidget {
@@ -57,7 +41,7 @@ class commu_Widget extends StatelessWidget {
 class choWidget extends StatelessWidget {
   final right_button = const IconButton(
     onPressed: null,
-    icon: Icon(IconFontIcons.addfre),
+    icon: Icon(Icons.person_add_alt),
     disabledColor: Color(0xff2A59B7),
   );
   final t1 = const Text("通讯录",
@@ -109,7 +93,7 @@ class choWidget extends StatelessWidget {
 
 class friendWidget extends StatelessWidget {
   final p1 = person(
-    ava_name: "avater.png",
+    ava_name: "dolphin.png",
     name: "一只小海豚",
     text1: "对啊，还是到时候再说",
   );

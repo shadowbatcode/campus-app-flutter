@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
 import 'MyApp.dart';
 
-void main() => runApp(const MyApp());
+import 'utils/storage.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocalStorage.instance.initialize();
+  runApp(const MyApp());
+}

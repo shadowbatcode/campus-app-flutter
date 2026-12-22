@@ -13,15 +13,13 @@ import 'package:get/get.dart';
 import 'package:mental_app/middleware/Auth.dart';
 class AppPages {
   static const INITIAL = AppRoutes.LeadingPages;
-  // 给每个路由增加拦截器
   static GetPage<dynamic> addMiddleware(GetPage<dynamic> page) {
-    // 判断页面是否是登录或注册页面
-    if (page.name == AppRoutes.LoginPages || page.name == AppRoutes.RegisterPages) {
-      // 不添加拦截器
-      return page;
-    }
+    const publicRoutes = {
+      AppRoutes.LeadingPages, AppRoutes.LoginPages,
+      AppRoutes.RegisterPages, AppRoutes.ForgetPwdPages,
+    };
+    if (publicRoutes.contains(page.name)) return page;
 
-    // 对其他页面添加拦截器
     return GetPage(
       name: page.name,
       page: page.page,
@@ -63,7 +61,7 @@ class AppPages {
     // 发布页
     addMiddleware(GetPage(
       name: AppRoutes.ReleasePages,
-      page: () => release_Widget(),
+      page: () => const ReleasePage(),
     )),
     // 交流页
     addMiddleware(GetPage(

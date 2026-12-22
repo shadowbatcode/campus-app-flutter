@@ -27,7 +27,7 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
 
       backgroundColor: Colors.lightBlue.shade100, // Page background color
-      body: 
+      body:
       Container(
          decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -80,7 +80,7 @@ class _LoginPageState extends State<LoginPage> {
           child: Text(
           "User Login",
       ),
-      
+
   );
   }
   // Build title widget
@@ -89,16 +89,11 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.all(8),
       child: Text(
     _title,
-    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-          fontFamily: 'LoginFont', // 覆盖字体
-        ) ??
-        TextStyle(
-          fontFamily: 'LoginFont',
-        ),
+    style: Theme.of(context).textTheme.headlineMedium,
                 textAlign: TextAlign.center,
 
   ),
-  
+
     );
   }
 
@@ -128,7 +123,6 @@ class _LoginPageState extends State<LoginPage> {
       onChanged: (value) {
         setState(() {
           _username = value; // 在 onChanged 中更新 _username
-          // debugPrint("username$_username");
 
         });
       },
@@ -150,7 +144,6 @@ class _LoginPageState extends State<LoginPage> {
             onChanged: (value) {
         setState(() {
           _password = value; // 在 onChanged 中更新 _username
-          // debugPrint("password$_password");
 
         });
       },
@@ -185,7 +178,7 @@ class _LoginPageState extends State<LoginPage> {
           },
         ),
           ],
-          
+
         )
       ),
     );
@@ -199,30 +192,25 @@ class _LoginPageState extends State<LoginPage> {
       width: 450,
       child: ElevatedButton(
         child: const Text('登录', style: TextStyle(fontSize: 18, color: Color.fromRGBO(87, 107, 116,1))),
-        onPressed: () {
+        onPressed: () async {
           if (_formKey.currentState?.validate() ?? false) {
             _formKey.currentState?.save();
             // 如果没有同意协议
             try {
-              if(!_isSelectedAg) 
-            CustomToast.showToast(message: '请同意协议',type:ToastMessageType.warning);
-            // 登录逻辑
-            AuthApi.Login(_username,_password).then((res)async{
-              debugPrint("res$res");
-
+              if (!_isSelectedAg) {
+                CustomToast.showToast(message: '请同意协议', type: ToastMessageType.warning);
+                return;
+              }
+              final res = await AuthApi.Login(_username, _password);
               if(res.data['code']==200){
               CustomToast.showToast(message: res.data['msg'],type:ToastMessageType.success);
               await LocalStorage.instance.saveToken(res.data['token']); // 存储token
-              var token=await LocalStorage.instance.getToken();
-              debugPrint("token$token");
               Get.offAllNamed(AppRoutes.HomePages);
               }else{
               CustomToast.showToast(message: res.data['msg'],type:ToastMessageType.warning);
               }
 
-            });
             } catch (e) {
-              debugPrint("$e");
               CustomToast.showToast(message: "网络错误",type:ToastMessageType.error);
             }
 
@@ -242,7 +230,7 @@ class _LoginPageState extends State<LoginPage> {
     )
     )
     );
-     
+
   }
   // 多选框
     Widget buildCheckBoxArea(BuildContext context) {
@@ -314,7 +302,7 @@ class _LoginPageState extends State<LoginPage> {
                       }
                       return Color.fromRGBO(255, 255, 255,1); // Transparent background when the checkbox is not selected
                     }),
-                    
+
                   ),
                   Expanded(
                     child: Text('我已阅读并同意XXX用户协议和隐私政策'),

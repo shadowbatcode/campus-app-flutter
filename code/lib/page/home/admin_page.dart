@@ -4,22 +4,6 @@ import 'package:flutter/widgets.dart';
 import 'package:mental_app/components/home/Bottom.dart';
 import 'forum.dart';
 
-class IconFontIcons {
-  static const IconData home = IconData(0xe6ca, fontFamily: 'IconFontIcons');
-  static const IconData commun = IconData(0xe630, fontFamily: 'IconFontIcons');
-  static const IconData thumb = IconData(0xe668, fontFamily: 'IconFontIcons');
-  static const IconData add = IconData(0xeb89, fontFamily: 'IconFontIcons');
-  static const IconData forward = IconData(0xe63d, fontFamily: 'IconFontIcons');
-  static const IconData fork = IconData(0xe609, fontFamily: 'IconFontIcons');
-  static const IconData search = IconData(0xe6d2, fontFamily: 'IconFontIcons');
-  static const IconData return_ = IconData(0xe601, fontFamily: 'IconFontIcons');
-  static const IconData sign = IconData(0xe70f, fontFamily: 'IconFontIcons');
-  static const IconData addfre = IconData(0xe6ce, fontFamily: 'IconFontIcons');
-  static const IconData person = IconData(0xe685, fontFamily: 'IconFontIcons');
-  static const IconData func = IconData(0xeb62, fontFamily: 'IconFontIcons');
-  static const IconData launc = IconData(0xe600, fontFamily: 'IconFontIcons');
-  static const IconData mark = IconData(0xe679, fontFamily: 'IconFontIcons');
-}
 
 String Img_get(String name) {
   return 'assets/images/$name';
@@ -202,7 +186,7 @@ class attrWidget extends StatelessWidget {
       style: TextStyle(color: Color.fromARGB(255, 255, 30, 0), fontSize: 10));
   final t4 = const Text("人品值： 200",
       style: TextStyle(color: Color(0xff3D3D3D), fontSize: 10));
-  final icon1 = const SizedBox(width: 7,child:Icon(IconFontIcons.sign));
+  final icon1 = const SizedBox(width: 7,child:Icon(Icons.verified_outlined));
   final b1 = const TextButton(
       onPressed: null,
       child:
@@ -248,7 +232,7 @@ class adminWidget extends StatelessWidget {
   final avater = Container(
     margin: const EdgeInsets.fromLTRB(10, 10, 0, 0),
     child: Image.asset(
-      Img_get("avater.png"),
+      Img_get("dolphin.png"),
       width: 138,
       height: 138,
     ),
@@ -275,7 +259,7 @@ class adminWidget extends StatelessWidget {
             "一只小海豚",
             style: TextStyle(color: Color(0xff3D3D3D), fontSize: 20),
           ),
-          IconButton(onPressed: null, icon: Icon(IconFontIcons.mark))
+          IconButton(onPressed: null, icon: Icon(Icons.chat_bubble_outline))
         ])
       ],
     );
