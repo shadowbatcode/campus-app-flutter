@@ -10,3 +10,5 @@ code/.idea/
 Thumbs.db
 .DS_Store
 code/dist/
+.agent-memory/
+AGENTS.md
