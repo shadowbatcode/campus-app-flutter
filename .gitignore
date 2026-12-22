@@ -1,0 +1,12 @@
+﻿code/build/
+code/.dart_tool/
+code/.gradle/
+code/.idea/
+.idea/
+*.iml
+*.apk
+*.aab
+*.log
+Thumbs.db
+.DS_Store
+code/dist/
